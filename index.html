@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASD Ściąga — Kolokwium</title>
+<style>
+:root {
+  --bg: #0f1117;
+  --bg2: #1a1d2e;
+  --bg3: #252840;
+  --border: #333655;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --blue: #60a5fa;
+  --green: #4ade80;
+  --yellow: #fbbf24;
+  --red: #f87171;
+  --purple: #a78bfa;
+  --cyan: #22d3ee;
+  --orange: #fb923c;
+  --pink: #f472b6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14px; line-height: 1.6; }
+
+/* NAV */
+.nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 12px 16px; background: var(--bg2); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+.nav a { padding: 6px 14px; border-radius: 6px; text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500; transition: all .15s; }
+.nav a:hover, .nav a.active { background: var(--bg3); color: var(--text); }
+
+.header { padding: 24px 20px 8px; text-align: center; }
+.header h1 { font-size: 28px; font-weight: 700; background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.header p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+/* SECTIONS */
+.section { display: none; max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
+.section.active { display: block; }
+
+/* CARDS */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.card h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.card h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 12px 0 6px; text-transform: uppercase; letter-spacing: .05em; }
+
+/* TAGS */
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin: 2px; }
+.tag-blue { background: #1e3a5f; color: var(--blue); }
+.tag-green { background: #14532d; color: var(--green); }
+.tag-red { background: #450a0a; color: var(--red); }
+.tag-yellow { background: #451a03; color: var(--yellow); }
+.tag-purple { background: #2e1065; color: var(--purple); }
+.tag-cyan { background: #083344; color: var(--cyan); }
+
+/* CODE */
+pre, code { font-family: 'Cascadia Code', 'Fira Code', monospace; }
+pre { background: #0a0c14; border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 12px; line-height: 1.7; margin: 8px 0; }
+code { background: #1e2235; padding: 1px 5px; border-radius: 3px; font-size: 12px; }
+.kw { color: #c792ea; }
+.fn { color: #82aaff; }
+.cm { color: #546e7a; }
+.num { color: #f78c6c; }
+.str { color: #c3e88d; }
+
+/* FORMULA BOX */
+.formula { background: #0a0c14; border-left: 3px solid var(--purple); border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 8px 0; font-family: monospace; font-size: 13px; }
+
+/* TABLE */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: var(--bg3); color: var(--muted); font-weight: 600; padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+td { padding: 8px 10px; border-bottom: 1px solid #1e2235; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #1e2235; }
+.c-best { color: var(--green); font-weight: 600; }
+.c-mid { color: var(--yellow); font-weight: 600; }
+.c-bad { color: var(--red); font-weight: 600; }
+.c-ok { color: var(--blue); font-weight: 600; }
+
+/* LIST */
+ul { padding-left: 18px; }
+ul li { margin: 4px 0; color: var(--text); }
+.def-list dt { color: var(--cyan); font-weight: 600; margin-top: 10px; }
+.def-list dd { color: var(--text); margin-left: 16px; margin-top: 2px; }
+
+/* BADGE */
+.badge { padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+.badge-good { background: #14532d; color: var(--green); }
+.badge-bad { background: #450a0a; color: var(--red); }
+
+/* SECTION TITLE */
+.sec-title { font-size: 22px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.sec-title .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* CALC */
+.calc-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+.calc-card h2 { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: var(--cyan); }
+.input-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 16px; }
+.input-group label { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em; }
+.input-group input { background: var(--bg3); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 6px; font-size: 14px; width: 140px; outline: none; }
+.input-group input:focus { border-color: var(--blue); }
+.btn { background: var(--blue); color: #000; border: none; padding: 8px 20px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; transition: opacity .15s; }
+.btn:hover { opacity: .85; }
+.calc-result { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.result-item { background: var(--bg3); border-radius: 8px; padding: 10px 14px; }
+.result-item .r-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+.result-item .r-val { font-size: 20px; font-weight: 700; margin-top: 2px; font-family: monospace; }
+.result-item .r-exact { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.result-item.c1 { border-left: 3px solid var(--green); }
+.result-item.c2 { border-left: 3px solid var(--cyan); }
+.result-item.c3 { border-left: 3px solid var(--blue); }
+.result-item.c4 { border-left: 3px solid var(--yellow); }
+.result-item.c5 { border-left: 3px solid var(--orange); }
+.result-item.c6 { border-left: 3px solid var(--red); }
+.result-item.c7 { border-left: 3px solid var(--purple); }
+.result-item.c8 { border-left: 3px solid var(--pink); }
+
+.step-list { margin-top: 12px; }
+.step-item { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 6px; margin: 4px 0; background: var(--bg3); }
+.step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #000; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.step-range { color: var(--cyan); font-family: monospace; font-size: 12px; }
+
+.warning { background: #451a03; border: 1px solid var(--orange); border-radius: 6px; padding: 10px 14px; color: var(--orange); font-size: 13px; margin-top: 8px; }
+.info { background: #083344; border: 1px solid var(--cyan); border-radius: 6px; padding: 10px 14px; color: var(--cyan); font-size: 13px; margin: 8px 0; }
+
+/* HIGHLIGHT */
+.hl-blue { color: var(--blue); font-weight: 600; }
+.hl-green { color: var(--green); font-weight: 600; }
+.hl-yellow { color: var(--yellow); font-weight: 600; }
+.hl-red { color: var(--red); font-weight: 600; }
+.hl-purple { color: var(--purple); font-weight: 600; }
+.hl-cyan { color: var(--cyan); font-weight: 600; }
+
+/* ALGO CARD */
+.algo { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+.algo-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.algo-name { font-size: 15px; font-weight: 700; }
+.algo-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+hr { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+</style>
+</head>
+<body>
+
+<div class="nav" id="nav">
+  <a href="#" class="active" onclick="show('s0',this)">🏠 Start</a>
+  <a href="#" onclick="show('s1',this)">✅ Poprawność</a>
+  <a href="#" onclick="show('s2',this)">📊 Złożoność</a>
+  <a href="#" onclick="show('s3',this)">🔍 Wyszukiwanie</a>
+  <a href="#" onclick="show('s4',this)">↕ Sortowanie I</a>
+  <a href="#" onclick="show('s5',this)">⚡ Sortowanie II</a>
+  <a href="#" onclick="show('s6',this)">🔗 Listy & Tablice</a>
+  <a href="#" onclick="show('calc',this)">🧮 Kalkulatory</a>
+</div>
+
+<!-- ============================================================ START ============================================================ -->
+<div id="s0" class="section active">
+  <div class="header">
+    <h1>ASD — Ściąga na Kolokwium</h1>
+    <p>Algorytmy i Struktury Danych · PJATK · dr hab. Marcin Sydow</p>
+  </div>
+
+  <div style="max-width:900px;margin:20px auto;">
+    <div class="grid">
+      <div class="card" onclick="show('s1',document.querySelectorAll('.nav a')[1]);" style="cursor:pointer">
+        <h2>✅ <span class="hl-green">Poprawność algorytmów</span></h2>
+        <ul>
+          <li>Specyfikacja: precondition + postcondition</li>
+          <li>Poprawność całkowita vs częściowa</li>
+          <li>Niezmiennik pętli (loop invariant)</li>
+          <li>Analogia do indukcji matematycznej</li>
+        </ul>
+      </div>
+      <div class="card" onclick="show('s2',document.querySelectorAll('.nav a')[2]);" style="cursor:pointer">
+        <h2>📊 <span class="hl-blue">Złożoność obliczeniowa</span></h2>
+        <ul>
+          <li>Operacje dominujące</li>
+          <li>W(n) pesymistyczna, A(n) średnia</li>
+          <li>Notacja O, Θ, Ω, o, ω</li>
+          <li>Hierarchia klas złożoności</li>
+        </ul>
+      </div>
+      <div class="card" onclick="show('s3',document.querySelectorAll('.nav a')[3]);" style="cursor:pointer">
+        <h2>🔍 <span class="hl-cyan">Wyszukiwanie</span></h2>
+        <ul>
+          <li>Wyszukiwanie liniowe O(n)</li>
+          <li>Wyszukiwanie binarne O(log n)</li>
+          <li>Statystyki pozycyjne</li>
+          <li>Algorytm turniejowy, Hoare'a</li>
+        </ul>
+      </div>
+      <div class="card" onclick="show('s4',document.querySelectorAll('.nav a')[4]);" style="cursor:pointer">
+        <h2>↕ <span class="hl-yellow">Sortowanie I</span></h2>
+        <ul>
+          <li>SelectionSort — Θ(n²)</li>
+          <li>InsertionSort — Θ(n²) / Θ(n) best</li>
+          <li>MergeSort — Θ(n log n)</li>
+          <li>Listy jedno- i dwukierunkowe</li>
+        </ul>
+      </div>
+      <div class="card" onclick="show('s5',document.querySelectorAll('.nav a')[5]);" style="cursor:pointer">
+        <h2>⚡ <span class="hl-orange">Sortowanie II</span></h2>
+        <ul>
+          <li>Stabilność algorytmów</li>
+          <li>QuickSort — avg O(n log n), W O(n²)</li>
+          <li>Dolna granica Ω(n log n)</li>
+          <li>CountSort, RadixSort — O(n+m)</li>
+        </ul>
+      </div>
+      <div class="card" onclick="show('s6',document.querySelectorAll('.nav a')[6]);" style="cursor:pointer">
+        <h2>🔗 <span class="hl-purple">Listy & Tablice</span></h2>
+        <ul>
+          <li>Tablice vs listy dowiązaniowe</li>
+          <li>Lista jedno/dwukierunkowa, cykliczna</li>
+          <li>Stos (LIFO), Kolejka (FIFO), Deque</li>
+          <li>Operacja Splice</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center; padding: 20px;">
+      <h2 style="justify-content:center; font-size:17px;">🧮 Kalkulatory</h2>
+      <p style="color:var(--muted); margin-bottom:14px;">Kliknij, żeby obliczyć złożoność, kroki algorytmów, wyszukiwanie binarne i więcej.</p>
+      <button class="btn" onclick="show('calc',document.querySelectorAll('.nav a')[7]);">Otwórz kalkulatory →</button>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h2>📋 Porównanie algorytmów sortowania</h2>
+      <div style="overflow-x:auto;">
+      <table>
+        <tr><th>Algorytm</th><th>Best</th><th>Średni</th><th>Pesymistyczny</th><th>Pamięć</th><th>Stabilny</th><th>In-place</th></tr>
+        <tr><td><b>SelectionSort</b></td><td class="c-bad">Θ(n²)</td><td class="c-bad">Θ(n²)</td><td class="c-bad">Θ(n²)</td><td class="c-best">Θ(1)</td><td><span class="badge badge-bad">NIE</span></td><td><span class="badge badge-good">TAK</span></td></tr>
+        <tr><td><b>InsertionSort</b></td><td class="c-best">Θ(n)</td><td class="c-bad">Θ(n²)</td><td class="c-bad">Θ(n²)</td><td class="c-best">Θ(1)</td><td><span class="badge badge-good">TAK</span></td><td><span class="badge badge-good">TAK</span></td></tr>
+        <tr><td><b>MergeSort</b></td><td class="c-mid">Θ(n log n)</td><td class="c-mid">Θ(n log n)</td><td class="c-mid">Θ(n log n)</td><td class="c-bad">Θ(n)</td><td><span class="badge badge-good">TAK</span></td><td><span class="badge badge-bad">NIE</span></td></tr>
+        <tr><td><b>QuickSort</b></td><td class="c-mid">Θ(n log n)</td><td class="c-mid">Θ(n log n)</td><td class="c-bad">Θ(n²)</td><td class="c-best">Θ(log n)</td><td><span class="badge badge-bad">NIE</span></td><td><span class="badge badge-good">TAK</span></td></tr>
+        <tr><td><b>CountSort</b></td><td class="c-best">Θ(n+m)</td><td class="c-best">Θ(n+m)</td><td class="c-best">Θ(n+m)</td><td class="c-bad">Θ(n+m)</td><td><span class="badge badge-good">TAK</span></td><td><span class="badge badge-bad">NIE</span></td></tr>
+      </table>
+      </div>
+      <p style="font-size:11px; color:var(--muted); margin-top:8px;">m = maksymalna wartość w tablicy (CountSort)</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ POPRAWNOŚĆ ============================================================ -->
+<div id="s1" class="section">
+  <div class="sec-title"><div class="dot" style="background:var(--green)"></div> Poprawność Algorytmów</div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>📝 Specyfikacja algorytmu</h2>
+      <dl class="def-list">
+        <dt>Precondition (warunek wstępny)</dt>
+        <dd>Określa, jakie dane wejściowe są poprawne — co musi być prawdą <em>przed</em> uruchomieniem algorytmu.</dd>
+        <dt>Postcondition (warunek końcowy)</dt>
+        <dd>Określa, jaki wynik powinien być zwrócony — co musi być prawdą <em>po</em> zakończeniu.</dd>
+      </dl>
+      <div class="info">Specyfikacja = para: (precondition, postcondition)</div>
+    </div>
+
+    <div class="card">
+      <h2>✅ Rodzaje poprawności</h2>
+      <dl class="def-list">
+        <dt>Poprawność całkowita</dt>
+        <dd>= <span class="hl-green">zatrzymanie</span> + <span class="hl-blue">poprawność częściowa</span><br>
+        Algorytm zawsze się kończy ORAZ zwraca poprawny wynik.</dd>
+        <dt>Poprawność częściowa</dt>
+        <dd>Jeśli algorytm się zatrzyma i warunek wstępny jest spełniony, to warunek końcowy też jest spełniony.<br>
+        <em>Nie gwarantuje zatrzymania!</em></dd>
+      </dl>
+      <div class="formula">PC całkowita = halting + PC częściowa</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <h2>🔄 Niezmiennik pętli (Loop Invariant)</h2>
+    <p>Predykat logiczny prawdziwy <b>przed pętlą</b>, <b>w każdej iteracji</b> i <b>po zakończeniu pętli</b>.</p>
+    <div class="grid" style="margin-top:12px;">
+      <div style="background:var(--bg3); border-radius:8px; padding:14px;">
+        <h3 style="color:var(--green);">1. Inicjalizacja</h3>
+        <p>Niezmiennik jest prawdziwy <b>przed pierwszą iteracją</b> pętli.</p>
+      </div>
+      <div style="background:var(--bg3); border-radius:8px; padding:14px;">
+        <h3 style="color:var(--yellow);">2. Utrzymanie (Maintenance)</h3>
+        <p>Jeśli niezmiennik jest prawdziwy na <b>początku</b> iteracji k, to jest prawdziwy na <b>końcu</b> iteracji k.</p>
+      </div>
+      <div style="background:var(--bg3); border-radius:8px; padding:14px;">
+        <h3 style="color:var(--blue);">3. Zakończenie</h3>
+        <p>Po zakończeniu pętli: niezmiennik + warunek wyjścia z pętli ⟹ postcondition.</p>
+      </div>
+    </div>
+    <div class="info" style="margin-top:12px;">
+      💡 Analogia: niezmiennik pętli ↔ dowód przez indukcję matematyczną (baza + krok indukcyjny)
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>🧪 Dowód zatrzymania algorytmu</h2>
+      <p>Aby dowieść, że algorytm się zatrzymuje, wystarczy wskazać:</p>
+      <ul style="margin-top:8px;">
+        <li>Algorytm zatrzymuje się gdy licznik osiągnie wartość graniczną</li>
+        <li>Granica jest stałą i skończoną liczbą naturalną</li>
+        <li>Wartość licznika monotoniczne rośnie (np. i++ w każdej iteracji)</li>
+      </ul>
+      <pre><code><span class="kw">while</span>(i &lt; len)  <span class="cm">// zatrzymuje gdy i >= len</span>
+    ...
+    i++          <span class="cm">// i rośnie o 1 — zatrzyma się</span></code></pre>
+    </div>
+
+    <div class="card">
+      <h2>📐 Przykład: znajdź maximum</h2>
+      <pre><code><span class="fn">algor</span>(Arr, len) {
+  i = <span class="num">1</span>
+  x = Arr[<span class="num">0</span>]
+  <span class="kw">while</span>(i &lt; len)
+    <span class="kw">if</span>(Arr[i] &gt; x)
+      x = Arr[i]
+    i++
+  <span class="kw">return</span> x
+}</code></pre>
+      <h3>Niezmiennik:</h3>
+      <div class="formula">∀(0≤j&lt;i): x ≥ Arr[j]  ∧  ∃(0≤j&lt;i): x == Arr[j]</div>
+      <p style="color:var(--muted); font-size:12px; margin-top:8px;">x jest maksimum spośród elementów Arr[0..i-1]</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:4px;">
+    <h2>📋 Schemat dowodu poprawności całkowitej</h2>
+    <table>
+      <tr><th>Krok</th><th>Co udowadniamy</th><th>Jak</th></tr>
+      <tr><td><b>1</b></td><td>Zatrzymanie</td><td>Znaleźć zmienną rosnącą/malejącą monotoniczne, która osiągnie granicę</td></tr>
+      <tr><td><b>2</b></td><td>Inicjalizacja niezmiennika</td><td>Pokazać, że niezmiennik jest prawdziwy przed 1. iteracją</td></tr>
+      <tr><td><b>3</b></td><td>Utrzymanie niezmiennika</td><td>Zakładając prawdziwość na początku iteracji k, dowieść prawdziwości na końcu</td></tr>
+      <tr><td><b>4</b></td><td>Poprawność wyniku</td><td>Niezmiennik + warunek wyjścia z pętli → postcondition ✓</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================================ ZŁOŻONOŚĆ ============================================================ -->
+<div id="s2" class="section">
+  <div class="sec-title"><div class="dot" style="background:var(--blue)"></div> Złożoność Obliczeniowa</div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>⚙️ Podstawowe pojęcia</h2>
+      <dl class="def-list">
+        <dt>Operacje dominujące</dt>
+        <dd>Operacje, których liczba jest proporcjonalna do całkowitego czasu wykonania. Tylko je zliczamy!</dd>
+        <dt>Rozmiar danych n</dt>
+        <dd>Parametr opisujący wielkość wejścia (np. długość tablicy).</dd>
+        <dt>Złożoność czasowa</dt>
+        <dd>Liczba operacji dominujących jako funkcja n.</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h2>📉 Warianty złożoności</h2>
+      <dl class="def-list">
+        <dt>W(n) — pesymistyczna (worst-case)</dt>
+        <dd><code>W(n) = sup{t(d) : d ∈ D_n}</code><br>Maksimum operacji dla danych rozmiaru n.</dd>
+        <dt>A(n) — średnia (average-case)</dt>
+        <dd><code>A(n) = Σ p_nk · k = E[X_n]</code><br>Oczekiwana liczba operacji (wymaga znajomości rozkładu).</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <h2>📐 Notacje asymptotyczne</h2>
+    <div class="grid" style="margin-top:8px;">
+      <div style="background:var(--bg3); border-radius:8px; padding:14px;">
+        <h3 style="color:var(--blue);">O(g) — ograniczenie górne (≤)</h3>
+        <div class="formula">f(n) = O(g(n)) ⟺ ∃c&gt;0, n₀&gt;0: ∀n≥n₀ f(n) ≤ c·g(n)</div>
+        <p style="font-size:12px; color:var(--muted); margin-top:6px;">„f rośnie nie szybciej niż g"</p>
+      </div>
+      <div style="background:var(--bg3); border-radius:8px; padding:14px;">
+        <h3 style="color:var(--green);">Θ(g) — ograniczenie dokładne (=)</h3>
+        <div class="formula">f(n) = Θ(g(n)) ⟺ f=O(g) ∧ g=O(f)</div>
+        <p style="font-size:12px; color:var(--muted); margin-top:6px;">„f i g mają ten sam rząd wielkości"</p>
+      </div>
+      <div style="background:var(--bg3); border-radius:8px; padding:14px;">
+        <h3 style="color:var(--yellow);">Ω(g) — ograniczenie dolne (≥)</h3>
+        <div class="formula">f(n) = Ω(g(n)) ⟺ g(n) = O(f(n))</div>
+        <p style="font-size:12px; color:var(--muted); margin-top:6px;">„f rośnie co najmniej tak szybko jak g"</p>
+      </div>
+      <div style="background:var(--bg3); border-radius:8px; padding:14px;">
+        <h3 style="color:var(--red);">o, ω — ostre ograniczenia</h3>
+        <div class="formula">o — „&lt;" (górne ostre)
+ω — „&gt;" (dolne ostre)</div>
+        <p style="font-size:12px; color:var(--muted); margin-top:6px;">Jak O i Ω, ale nierówności ścisłe</p>
+      </div>
+    </div>
+    <div class="warning" style="margin-top:12px;">
+      ⚠️ „=" w notacji asymptotycznej NIE jest symetryczne! f=O(g) NIE oznacza O(g)=f
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <h2>📊 Hierarchia klas złożoności (rosnąco)</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:10px 0;">
+      <span class="badge" style="background:#14532d; color:var(--green); font-size:13px;">O(1)</span>
+      <span style="color:var(--muted);">→</span>
+      <span class="badge" style="background:#083344; color:var(--cyan); font-size:13px;">O(log n)</span>
+      <span style="color:var(--muted);">→</span>
+      <span class="badge" style="background:#1e3a5f; color:var(--blue); font-size:13px;">O(n)</span>
+      <span style="color:var(--muted);">→</span>
+      <span class="badge" style="background:#451a03; color:var(--yellow); font-size:13px;">O(n log n)</span>
+      <span style="color:var(--muted);">→</span>
+      <span class="badge" style="background:#450a0a; color:var(--orange); font-size:13px;">O(n²)</span>
+      <span style="color:var(--muted);">→</span>
+      <span class="badge" style="background:#450a0a; color:var(--red); font-size:13px;">O(n³)</span>
+      <span style="color:var(--muted);">→</span>
+      <span class="badge" style="background:#2e1065; color:var(--purple); font-size:13px;">O(2ⁿ)</span>
+      <span style="color:var(--muted);">→</span>
+      <span class="badge" style="background:#500724; color:var(--pink); font-size:13px;">O(n!)</span>
+    </div>
+    <table style="margin-top:12px;">
+      <tr><th>Klasa</th><th>Nazwa</th><th>Przykład</th><th>n=10</th><th>n=100</th><th>n=1000</th></tr>
+      <tr><td class="c-best">Θ(1)</td><td>stała</td><td>dostęp do tablicy</td><td class="c-best">1</td><td class="c-best">1</td><td class="c-best">1</td></tr>
+      <tr><td class="c-best">Θ(log n)</td><td>logarytmiczna</td><td>wyszukiwanie binarne</td><td class="c-best">3</td><td class="c-best">7</td><td class="c-best">10</td></tr>
+      <tr><td class="c-ok">Θ(n)</td><td>liniowa</td><td>wyszukiwanie liniowe</td><td class="c-ok">10</td><td class="c-ok">100</td><td class="c-ok">1 000</td></tr>
+      <tr><td class="c-mid">Θ(n log n)</td><td>liniowo-logarytmiczna</td><td>MergeSort, QuickSort avg</td><td class="c-mid">33</td><td class="c-mid">664</td><td class="c-mid">9 966</td></tr>
+      <tr><td class="c-bad">Θ(n²)</td><td>kwadratowa</td><td>InsertionSort, SelectionSort</td><td class="c-bad">100</td><td class="c-bad">10 000</td><td class="c-bad">1 000 000</td></tr>
+      <tr><td class="c-bad">Θ(2ⁿ)</td><td>wykładnicza</td><td>algorytmy brutalne</td><td class="c-bad">1 024</td><td class="c-bad">10³⁰</td><td class="c-bad">10³⁰¹</td></tr>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>📏 Zasady wyznaczania rzędu</h2>
+      <ul>
+        <li>Suma funkcji → dominuje składnik o najwyższym rzędzie</li>
+        <li>Wszystkie logarytmy mają ten sam rząd (bez względu na podstawę)</li>
+        <li>Każde <code>aⁿ</code> (a>1) jest rzędu wyższego niż każdy wielomian <code>nᵞ</code></li>
+        <li>Stałe multiplikatywne ignorujemy</li>
+      </ul>
+      <div class="formula">3n² + 5n + log n = Θ(n²)</div>
+    </div>
+
+    <div class="card">
+      <h2>🔍 Przykład: wyszukiwanie liniowe</h2>
+      <pre><code><span class="fn">find</span>(arr, len, key) {
+  i = <span class="num">0</span>
+  <span class="kw">while</span>(i &lt; len) {
+    <span class="kw">if</span>(arr[i] == key) <span class="kw">return</span> i  <span class="cm">← dominująca</span>
+    i++
+  }
+  <span class="kw">return</span> -<span class="num">1</span>
+}</code></pre>
+      <div class="formula">W(n) = n  →  Θ(n)
+A(n) = (n+1)/2  →  Θ(n)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ WYSZUKIWANIE ============================================================ -->
+<div id="s3" class="section">
+  <div class="sec-title"><div class="dot" style="background:var(--cyan)"></div> Wyszukiwanie</div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>📋 Specyfikacja problemu wyszukiwania</h2>
+      <dl class="def-list">
+        <dt>Wejście</dt>
+        <dd>S — tablica liczb całkowitych, len — rozmiar, key — szukana wartość</dd>
+        <dt>Wyjście</dt>
+        <dd>Indeks i taki, że S[i] == key, lub -1 jeśli nie ma</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h2>🔢 Statystyka pozycyjna</h2>
+      <dl class="def-list">
+        <dt>k-ta statystyka pozycyjna</dt>
+        <dd>Element, który po posortowaniu znajduje się na pozycji k (k-ty najmniejszy).</dd>
+        <dt>Przykład</dt>
+        <dd>k=1 → minimum, k=n → maksimum</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="algo" style="margin-bottom:12px;">
+    <div class="algo-header">
+      <span class="algo-name">🔎 Wyszukiwanie Binarne</span>
+      <div class="algo-tags">
+        <span class="tag tag-cyan">Wymaga: posortowana tablica</span>
+        <span class="tag tag-green">W(n) = O(log₂ n)</span>
+        <span class="tag tag-green">S(n) = O(1)</span>
+      </div>
+    </div>
+    <p><b>Idea:</b> Dziel i zwyciężaj — porównaj klucz ze środkowym elementem, wyeliminuj połowę.</p>
+    <div class="grid" style="margin-top:10px;">
+      <pre><code><span class="fn">search</span>(S, len, key) {
+  l = <span class="num">0</span>
+  r = len - <span class="num">1</span>
+  <span class="kw">while</span>(l &lt;= r) {
+    m = (l + r) / <span class="num">2</span>
+    <span class="kw">if</span>(S[m] == key) <span class="kw">return</span> m
+    <span class="kw">else if</span>(S[m] &gt; key) r = m - <span class="num">1</span>
+    <span class="kw">else</span> l = m + <span class="num">1</span>
+  }
+  <span class="kw">return</span> -<span class="num">1</span>
+}</code></pre>
+      <div>
+        <h3>Analiza</h3>
+        <ul>
+          <li>Dominująca: porównanie <code>S[m] == key</code></li>
+          <li>Każda iteracja zmniejsza przestrzeń o połowę</li>
+          <li><span class="hl-green">W(len) = ⌊log₂ len⌋ + 1</span></li>
+          <li><span class="hl-green">A(len) = Θ(log n)</span></li>
+          <li><span class="hl-blue">S(len) = O(1)</span> (stała pamięć)</li>
+        </ul>
+        <div class="warning" style="margin-top:10px;">
+          ⚠️ Warunek konieczny: tablica MUSI być posortowana!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="algo">
+      <div class="algo-header">
+        <span class="algo-name">🏆 Algorytm Turniejowy (2. minimum)</span>
+        <div class="algo-tags">
+          <span class="tag tag-yellow">W(n) = n−1 + O(log n)</span>
+        </div>
+      </div>
+      <p><b>Idea:</b> Pary elementów walczą jak w turnieju. Zwycięzca (minimum) wyłania się po n-1 porównaniach. Drugie minimum może być tylko wśród tych, które przegrały z globalnym zwycięzcą.</p>
+      <ul style="margin-top:8px;">
+        <li>Faza 1: n−1 porównań → znajdź minimum</li>
+        <li>Faza 2: O(log n) porównań → znajdź 2. minimum spośród „przegranych" ze zwycięzcą</li>
+      </ul>
+      <div class="formula">W(n) = n − 1 + O(log n)  ≈  lepsze niż 2×(n−1)</div>
+    </div>
+
+    <div class="algo">
+      <div class="algo-header">
+        <span class="algo-name">⚙️ Procedura Partition</span>
+        <div class="algo-tags">
+          <span class="tag tag-blue">W(n) = O(n)</span>
+          <span class="tag tag-green">S(n) = O(1)</span>
+        </div>
+      </div>
+      <p><b>Wejście:</b> tablica S, indeksy l, r</p>
+      <p><b>Wyjście:</b> indeks i — końcowa pozycja pivota</p>
+      <p style="margin-top:8px;"><b>Działanie:</b></p>
+      <ul>
+        <li>Bierze pierwszy element jako pivot p</li>
+        <li>Umieszcza wszystkie ≤p po lewej, &gt;p po prawej</li>
+        <li>Zwraca końcową pozycję p</li>
+      </ul>
+      <div class="formula">W(n) = O(n)  (każdy element porównany raz)</div>
+    </div>
+  </div>
+
+  <div class="algo" style="margin-top:12px;">
+    <div class="algo-header">
+      <span class="algo-name">🎯 Algorytm Hoare'a (k-ta statystyka pozycyjna)</span>
+      <div class="algo-tags">
+        <span class="tag tag-green">A(n) = O(n)</span>
+        <span class="tag tag-red">W(n) = O(n²)</span>
+      </div>
+    </div>
+    <p><b>Idea:</b> Użyj Partition. Jeśli pivot wylądował na pozycji i:</p>
+    <div class="grid" style="margin-top:10px;">
+      <ul>
+        <li>i == k → znaleźliśmy k-ty element ✓</li>
+        <li>i &lt; k → szukaj w prawej połowie</li>
+        <li>i &gt; k → szukaj w lewej połowie</li>
+      </ul>
+      <div>
+        <div class="info">Podobny do QuickSort, ale rekurencja tylko w JEDNĄ stronę → liniowa złożoność średnia</div>
+        <div class="formula">A(n) = O(n)
+W(n) = O(n²)  (pesymistyczne — gdy pivot zawsze na końcu)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ SORTOWANIE I ============================================================ -->
+<div id="s4" class="section">
+  <div class="sec-title"><div class="dot" style="background:var(--yellow)"></div> Sortowanie I — Podstawowe algorytmy</div>
+
+  <div class="info">Problem sortowania: tablica n elementów → uszeregowanie rosnąco. Operacja dominująca: porównanie 2 elementów.</div>
+
+  <div class="algo" style="margin-top:16px;">
+    <div class="algo-header">
+      <span class="algo-name">SelectionSort (Sortowanie przez wybieranie)</span>
+      <div class="algo-tags">
+        <span class="tag tag-red">Θ(n²) zawsze</span>
+        <span class="tag tag-green">In-place</span>
+        <span class="tag tag-red">Niestabilny</span>
+      </div>
+    </div>
+    <div class="grid">
+      <pre><code><span class="fn">selectionSort</span>(S, len) {
+  i = <span class="num">0</span>
+  <span class="kw">while</span>(i &lt; len) {
+    mini = <span class="fn">indexOfMin</span>(S, i, len)
+    <span class="fn">swap</span>(S, i, mini)
+    i++
+  }
+}</code></pre>
+      <div>
+        <h3>Analiza złożoności</h3>
+        <p>Iteracja 1: len-1 porównań<br>Iteracja 2: len-2 porównań<br>...<br>Iteracja len-1: 1 porównanie</p>
+        <div class="formula">W(n) = Σᵢ₌₁ⁿ⁻¹ i = n(n-1)/2 = Θ(n²)</div>
+        <div class="warning" style="margin-top:8px;">Zawsze n(n-1)/2 porównań — nawet dla posortowanej tablicy!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="algo" style="margin-top:12px;">
+    <div class="algo-header">
+      <span class="algo-name">InsertionSort (Sortowanie przez wstawianie)</span>
+      <div class="algo-tags">
+        <span class="tag tag-yellow">W/A: Θ(n²)</span>
+        <span class="tag tag-green">Best: Θ(n)</span>
+        <span class="tag tag-green">In-place</span>
+        <span class="tag tag-green">Stabilny</span>
+      </div>
+    </div>
+    <div class="grid">
+      <pre><code><span class="fn">insertionSort</span>(arr, len) {
+  <span class="kw">for</span>(next=<span class="num">1</span>; next&lt;len; next++) {
+    curr = next
+    temp = arr[next]
+    <span class="kw">while</span>((curr&gt;<span class="num">0</span>) &amp;&amp; (temp&lt;arr[curr-<span class="num">1</span>])) {
+      arr[curr] = arr[curr-<span class="num">1</span>]
+      curr--
+    }
+    arr[curr] = temp
+  }
+}</code></pre>
+      <div>
+        <h3>Analiza złożoności</h3>
+        <div class="formula">W(n) = n(n-1)/2 = Θ(n²)
+(tablica odwrotnie posortowana)
+
+A(n) = n²/4 = Θ(n²)
+(losowa permutacja)
+
+Best(n) = n-1 = Θ(n)
+(tablica już posortowana)</div>
+        <div class="info" style="margin-top:8px;">Dobry dla prawie posortowanych danych!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="algo" style="margin-top:12px;">
+    <div class="algo-header">
+      <span class="algo-name">MergeSort (Sortowanie przez scalanie)</span>
+      <div class="algo-tags">
+        <span class="tag tag-yellow">Θ(n log n) zawsze</span>
+        <span class="tag tag-red">Pamięć: Θ(n)</span>
+        <span class="tag tag-green">Stabilny</span>
+        <span class="tag tag-red">Nie in-place</span>
+      </div>
+    </div>
+    <div class="grid">
+      <pre><code><span class="fn">mergeSort</span>(S, len) {
+  <span class="kw">if</span>(len &lt;= <span class="num">1</span>) <span class="kw">return</span>
+  m = len / <span class="num">2</span>
+  <span class="fn">mergeSort</span>(S[<span class="num">0</span>..m], m)
+  <span class="fn">mergeSort</span>(S[m..len], len-m)
+  <span class="fn">merge</span>(S, m, len)
+}
+
+<span class="fn">merge</span>(a1, len1, a2, len2) {
+  i=<span class="num">0</span>; j=<span class="num">0</span>; k=<span class="num">0</span>
+  <span class="kw">while</span>(i&lt;len1 &amp;&amp; j&lt;len2)
+    <span class="kw">if</span>(a1[i] &lt;= a2[j]) result[k++] = a1[i++]
+    <span class="kw">else</span> result[k++] = a2[j++]
+  <span class="cm">// dołącz resztę...</span>
+  <span class="kw">return</span> result
+}</code></pre>
+      <div>
+        <h3>Analiza złożoności</h3>
+        <ul>
+          <li>Funkcja merge: <span class="hl-green">Θ(n)</span></li>
+          <li>Głębokość rekursji: <span class="hl-blue">log₂(n)</span></li>
+          <li>Na każdym poziomie łącznie Θ(n) pracy</li>
+        </ul>
+        <div class="formula">W(n) = A(n) = Θ(n · log n)</div>
+        <div class="info" style="margin-top:8px;">
+          💡 Przykład: 10⁸ elementów<br>
+          InsertionSort: ~115 dni<br>
+          MergeSort: ~2.65 sekundy!
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ SORTOWANIE II ============================================================ -->
+<div id="s5" class="section">
+  <div class="sec-title"><div class="dot" style="background:var(--orange)"></div> Sortowanie II — QuickSort, CountSort, RadixSort</div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <h2>⚖️ Stabilność algorytmów sortowania</h2>
+    <p><b>Definicja:</b> Algorytm jest stabilny, jeśli elementy o <b>równych kluczach</b> zachowują swój wzajemny porządek po posortowaniu.</p>
+    <div class="grid" style="margin-top:10px;">
+      <div style="background:var(--bg3); border-radius:8px; padding:12px;">
+        <h3 style="color:var(--green);">Stabilne</h3>
+        <ul>
+          <li>InsertionSort</li>
+          <li>MergeSort</li>
+          <li>CountSort</li>
+        </ul>
+      </div>
+      <div style="background:var(--bg3); border-radius:8px; padding:12px;">
+        <h3 style="color:var(--red);">Niestabilne</h3>
+        <ul>
+          <li>SelectionSort</li>
+          <li>QuickSort (podstawowy)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="info" style="margin-top:10px;">Stabilność ważna przy sortowaniu rekordów wg wielu kluczy (np. sort wg działu, zachowując kolejność wg nazwiska)</div>
+  </div>
+
+  <div class="algo" style="margin-bottom:12px;">
+    <div class="algo-header">
+      <span class="algo-name">QuickSort (Sortowanie szybkie)</span>
+      <div class="algo-tags">
+        <span class="tag tag-green">A(n) = Θ(n log n)</span>
+        <span class="tag tag-red">W(n) = Θ(n²)</span>
+        <span class="tag tag-green">In-place</span>
+        <span class="tag tag-red">Niestabilny</span>
+      </div>
+    </div>
+    <div class="grid">
+      <div>
+        <pre><code><span class="fn">quickSort</span>(a, l, r) {
+  <span class="kw">if</span>(l &gt;= r) <span class="kw">return</span>
+  k = <span class="fn">partition</span>(a, l, r)
+  <span class="fn">quickSort</span>(a, l, k-<span class="num">1</span>)
+  <span class="fn">quickSort</span>(a, k+<span class="num">1</span>, r)
+}
+
+<span class="fn">partition</span>(a, l, r) {
+  p = a[l]  <span class="cm">// pivot</span>
+  i = l+<span class="num">1</span>; j = r
+  <span class="kw">do</span> {
+    <span class="kw">while</span>(i&lt;=j &amp;&amp; a[i]&lt;=p) i++
+    <span class="kw">while</span>(j&gt;=i &amp;&amp; a[j]&gt;=p) j--
+    <span class="kw">if</span>(i &lt; j) <span class="fn">swap</span>(a[i], a[j])
+  } <span class="kw">while</span>(i &lt; j)
+  <span class="fn">swap</span>(a[l], a[j])
+  <span class="kw">return</span> j
+}</code></pre>
+      </div>
+      <div>
+        <h3>Analiza</h3>
+        <ul>
+          <li>Partition: W(n) = O(n)</li>
+          <li><span class="hl-green">Best: Θ(n log n)</span> — pivot zawsze w środku</li>
+          <li><span class="hl-yellow">Avg: Θ(n log n)</span> — losowa permutacja</li>
+          <li><span class="hl-red">Worst: Θ(n²)</span> — tablica już posortowana + pivot = pierwszy element</li>
+        </ul>
+        <div class="warning" style="margin-top:10px;">
+          ⚠️ Pesymistyczny przypadek: tablica posortowana lub odwrotnie posortowana!
+        </div>
+        <div class="info" style="margin-top:8px;">
+          Praktycznie szybszy od MergeSort (stała ≈1.44 vs ≈2 dla n log n)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <h2>📉 Dolna granica sortowania porównawczego</h2>
+    <div class="formula">Żaden algorytm sortujący przez porównania
+nie może mieć złożoności gorszej niż: Ω(n · log n)</div>
+    <p style="color:var(--muted); margin-top:8px; font-size:12px;">Dowód: drzewo decyzyjne ma co najmniej n! liści → głębokość ≥ log₂(n!) = Ω(n log n) (wzór Stirlinga)</p>
+    <div class="info">MergeSort i QuickSort (avg) są OPTYMALNE dla algorytmów porównawczych!</div>
+  </div>
+
+  <div class="algo" style="margin-bottom:12px;">
+    <div class="algo-header">
+      <span class="algo-name">CountSort (Sortowanie przez zliczanie)</span>
+      <div class="algo-tags">
+        <span class="tag tag-green">Θ(n+m)</span>
+        <span class="tag tag-green">Stabilny</span>
+        <span class="tag tag-cyan">Nie-porównawczy</span>
+        <span class="tag tag-red">Tylko liczby naturalne</span>
+      </div>
+    </div>
+    <div class="grid">
+      <pre><code><span class="fn">countSort</span>(a, n) {
+  m = <span class="fn">max</span>(a)
+  counts[m+<span class="num">1</span>] = {<span class="num">0</span>}
+  result[n]
+
+  <span class="cm">// Faza 1: zlicz wystąpienia</span>
+  <span class="kw">for</span>(i=<span class="num">0</span>; i&lt;n; i++)
+    counts[a[i]]++
+
+  <span class="cm">// Faza 2: sumy prefiksowe</span>
+  <span class="kw">for</span>(i=<span class="num">1</span>; i&lt;=m; i++)
+    counts[i] += counts[i-<span class="num">1</span>]
+
+  <span class="cm">// Faza 3: wypełnij wynik (od tyłu!)</span>
+  <span class="kw">for</span>(i=n-<span class="num">1</span>; i&gt;=<span class="num">0</span>; i--)
+    result[--counts[a[i]]] = a[i]
+}</code></pre>
+      <div>
+        <h3>3 Fazy</h3>
+        <ol style="padding-left:16px;">
+          <li style="margin:6px 0;"><b>Zliczanie:</b> counts[v] = ile razy v wystąpiło</li>
+          <li style="margin:6px 0;"><b>Sumy prefiksowe:</b> counts[v] = ile elementów ≤v</li>
+          <li style="margin:6px 0;"><b>Wypełnianie (od tyłu!):</b> wstawiaj element na pozycję counts[a[i]]-1</li>
+        </ol>
+        <div class="formula">W(n,m) = 2n + 2m = O(n+m)
+S(n,m) = n + m = O(n+m)</div>
+        <div class="warning" style="margin-top:8px;">
+          ⚠️ Wymaga przejścia od tyłu (for i=n-1..0) aby zachować stabilność!<br>
+          ⚠️ m nie może być zbyt duże (np. n=100, m=10⁹ → katastrofa)
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-top:12px;">Przykład:</h3>
+    <div style="background:var(--bg3); border-radius:8px; padding:12px; font-family:monospace; font-size:12px;">
+      <div>Wejście: (3, 2, 5, 1, 2, 6, 8, 1, 2, 4) &nbsp;→&nbsp; m=8</div>
+      <div style="margin-top:6px;">counts po faza 1: [0, <b>2</b>, <b>3</b>, <b>1</b>, <b>1</b>, <b>1</b>, 0, <b>1</b>]</div>
+      <div style="margin-top:4px;">counts po faza 2: [0, 2, 5, 6, 7, 8, 8, 9, <b>10</b>]</div>
+      <div style="margin-top:4px;">Wynik: (1, 1, 2, 2, 2, 3, 4, 5, 6, 8) ✓</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <h2>🔢 RadixSort (meta-algorytm)</h2>
+    <p>Sortuje wielocyfrowe liczby (lub napisy) cyfra po cyfrze, używając stabilnego algorytmu (np. CountSort).</p>
+    <h3>Zasada:</h3>
+    <ol style="padding-left:16px; margin-top:8px;">
+      <li>Sortuj stabilnie wg <b>ostatniej</b> cyfry</li>
+      <li>Sortuj stabilnie wg <b>przedostatniej</b> cyfry</li>
+      <li>... aż do pierwszej cyfry</li>
+    </ol>
+    <div style="background:var(--bg3); border-radius:8px; padding:12px; margin-top:10px; font-family:monospace; font-size:12px;">
+      <div>Wejście: (212, 305, 115, 202, 131)</div>
+      <div style="margin-top:4px;">Po sortowaniu wg 3. cyfry: (131, 212, 202, 305, 115)</div>
+      <div style="margin-top:4px;">Po sortowaniu wg 2. cyfry: (202, 305, 212, 115, 131)</div>
+      <div style="margin-top:4px;">Po sortowaniu wg 1. cyfry: (115, 131, 202, 212, 305) ✓</div>
+    </div>
+    <div class="info" style="margin-top:10px;">Kluczowe: każda faza MUSI być stabilna! Inaczej nie zadziała.</div>
+  </div>
+</div>
+
+<!-- ============================================================ LISTY I TABLICE ============================================================ -->
+<div id="s6" class="section">
+  <div class="sec-title"><div class="dot" style="background:var(--purple)"></div> Listy Dowiązaniowe & Tablice</div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <h2>⚖️ Tablice vs Listy dowiązaniowe</h2>
+    <table>
+      <tr><th>Operacja</th><th>Tablica</th><th>Lista jednokierunkowa</th><th>Lista dwukierunkowa</th></tr>
+      <tr><td>Dostęp po indeksie</td><td class="c-best">O(1) ✓</td><td class="c-bad">O(n)</td><td class="c-bad">O(n)</td></tr>
+      <tr><td>Szukanie elementu</td><td class="c-bad">O(n)</td><td class="c-bad">O(n)</td><td class="c-bad">O(n)</td></tr>
+      <tr><td>Wstawianie na początku</td><td class="c-bad">O(n)</td><td class="c-best">O(1) ✓</td><td class="c-best">O(1) ✓</td></tr>
+      <tr><td>Wstawianie na końcu</td><td class="c-bad">O(n)†</td><td class="c-bad">O(n)*</td><td class="c-best">O(1) ✓**</td></tr>
+      <tr><td>Wstawianie po danym elemencie</td><td class="c-bad">O(n)</td><td class="c-best">O(1) ✓</td><td class="c-best">O(1) ✓</td></tr>
+      <tr><td>Usuwanie danego elementu</td><td class="c-bad">O(n)</td><td class="c-bad">O(n)***</td><td class="c-best">O(1) ✓</td></tr>
+      <tr><td>Pamięć dodatkowa</td><td class="c-best">brak</td><td>1 wskaźnik/węzeł</td><td>2 wskaźniki/węzeł</td></tr>
+    </table>
+    <p style="font-size:11px; color:var(--muted); margin-top:8px;">† O(1) amortyzowane dla dynamicznej tablicy | * O(1) gdy trzymamy wskaźnik na ogon | ** gdy trzymamy tail | *** O(1) jeśli mamy wskaźnik do poprzednika</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>🔗 Typy list dowiązaniowych</h2>
+      <dl class="def-list">
+        <dt>Jednokierunkowa (singly linked)</dt>
+        <dd>Każdy węzeł ma wskaźnik <code>next</code>.<br>
+        <code>head → [2|→] → [3|→] → [5|null]</code></dd>
+        <dt>Dwukierunkowa (doubly linked)</dt>
+        <dd>Węzły mają <code>next</code> i <code>prev</code>. Umożliwia O(1) usunięcie znanych węzłów.</dd>
+        <dt>Cykliczna (circular)</dt>
+        <dd>Ostatni węzeł wskazuje na pierwszy. Brak null na końcu.</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h2>📦 Struktura węzła</h2>
+      <pre><code><span class="kw">class</span> <span class="fn">SLNode</span>&lt;T&gt; {
+  T element
+  <span class="fn">SLNode</span>&lt;T&gt; next
+}
+<span class="kw">class</span> <span class="fn">SList</span>&lt;T&gt; {
+  <span class="fn">SLNode</span>&lt;T&gt; head
+}
+
+<span class="kw">class</span> <span class="fn">DLNode</span>&lt;T&gt; {
+  T element
+  <span class="fn">DLNode</span>&lt;T&gt; next
+  <span class="fn">DLNode</span>&lt;T&gt; prev
+}
+<span class="kw">class</span> <span class="fn">DList</span>&lt;T&gt; {
+  <span class="fn">DLNode</span>&lt;T&gt; head
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="card" style="margin:16px 0;">
+    <h2>⚙️ Operacja Splice (kluczowa!)</h2>
+    <p><b>Splice(a, b, t)</b> — wycina podciąg (a,...,b) i wstawia go za węzeł t.</p>
+    <pre><code><span class="fn">splice</span>(a, b, t) {
+  <span class="cm">// wytnij (a,...,b):</span>
+  a_prev = a.prev; b_next = b.next
+  a_prev.next = b_next; b_next.prev = a_prev
+  <span class="cm">// wstaw za t:</span>
+  t_next = t.next
+  t.next = a; a.prev = t
+  b.next = t_next; t_next.prev = b
+}</code></pre>
+    <div class="info">Splice jest bazą dla: moveAfter(a,b) = splice(a,a,b) | concat, split itp.</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>📚 Stos (Stack) — LIFO</h2>
+      <p><b>Last In — First Out</b></p>
+      <dl class="def-list">
+        <dt>push(e)</dt><dd>Dodaj element na stos</dd>
+        <dt>pop()</dt><dd>Usuń i zwróć ostatnio dodany element</dd>
+        <dt>top()</dt><dd>Pokaż ostatni element (bez usuwania)</dd>
+      </dl>
+      <div class="formula">Implementacja: lista lub tablica z indeksem szczytu</div>
+    </div>
+
+    <div class="card">
+      <h2>🚌 Kolejka (Queue) — FIFO & Deque</h2>
+      <p><b>First In — First Out</b></p>
+      <dl class="def-list">
+        <dt>pushBack(e)</dt><dd>Dodaj na koniec</dd>
+        <dt>popFront()</dt><dd>Usuń i zwróć z przodu</dd>
+        <dt>Deque (dwustronna)</dt><dd>pushFront, pushBack, popFront, popBack, first(), last()</dd>
+      </dl>
+      <div class="info">Deque = uogólnienie Stosu i Kolejki</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <h2>📋 Abstrakcyjne struktury danych (ASD)</h2>
+    <p>ASD definiuje <b>interfejs</b> (zestaw operacji) bez narzucania implementacji.</p>
+    <div class="grid" style="margin-top:10px;">
+      <div>
+        <h3>Zalety</h3>
+        <ul>
+          <li>Ukrycie szczegółów implementacji</li>
+          <li>Możliwość zamiany implementacji (lista ↔ tablica)</li>
+          <li>Separacja interfejsu od implementacji</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Przykłady</h3>
+        <ul>
+          <li>Stos → lista jednokierunkowa lub tablica</li>
+          <li>Kolejka → lista dwukierunkowa lub tablica cykliczna</li>
+          <li>Deque → lista dwukierunkowa</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ KALKULATORY ============================================================ -->
+<div id="calc" class="section">
+  <div class="sec-title"><div class="dot" style="background:var(--cyan)"></div> Kalkulatory</div>
+
+  <!-- KALKULATOR 1: Złożoność -->
+  <div class="calc-card">
+    <h2>📊 Kalkulator złożoności — podaj n</h2>
+    <div class="input-row">
+      <div class="input-group">
+        <label>Rozmiar danych n</label>
+        <input type="number" id="c1n" value="100" min="1" max="1000000" oninput="calcComplexity()">
+      </div>
+    </div>
+    <div class="calc-result" id="c1result"></div>
+  </div>
+
+  <!-- KALKULATOR 2: Wyszukiwanie binarne -->
+  <div class="calc-card">
+    <h2>🔍 Wyszukiwanie Binarne — kroki</h2>
+    <div class="input-row">
+      <div class="input-group">
+        <label>Rozmiar tablicy n</label>
+        <input type="number" id="c2n" value="100" min="1" max="1000000" oninput="calcBinary()">
+      </div>
+      <div class="input-group">
+        <label>Szukana wartość (opcja: wizualizacja)</label>
+        <input type="number" id="c2key" value="42" oninput="calcBinary()">
+      </div>
+      <div class="input-group">
+        <label>Zakres wartości [0..max]</label>
+        <input type="number" id="c2max" value="100" min="1" oninput="calcBinary()">
+      </div>
+    </div>
+    <div id="c2result"></div>
+  </div>
+
+  <!-- KALKULATOR 3: Porównanie algorytmów sortowania -->
+  <div class="calc-card">
+    <h2>↕ Porównanie algorytmów sortowania</h2>
+    <div class="input-row">
+      <div class="input-group">
+        <label>Liczba elementów n</label>
+        <input type="number" id="c3n" value="1000" min="1" max="10000000" oninput="calcSort()">
+      </div>
+      <div class="input-group">
+        <label>Prędkość procesora (op/s)</label>
+        <input type="number" id="c3speed" value="1000000000" min="1" oninput="calcSort()">
+      </div>
+    </div>
+    <div id="c3result"></div>
+  </div>
+
+  <!-- KALKULATOR 4: CountSort -->
+  <div class="calc-card">
+    <h2>🔢 CountSort — złożoność</h2>
+    <div class="input-row">
+      <div class="input-group">
+        <label>Liczba elementów n</label>
+        <input type="number" id="c4n" value="100" min="1" oninput="calcCount()">
+      </div>
+      <div class="input-group">
+        <label>Maksymalna wartość m</label>
+        <input type="number" id="c4m" value="255" min="1" oninput="calcCount()">
+      </div>
+    </div>
+    <div id="c4result"></div>
+  </div>
+
+  <!-- KALKULATOR 5: Statystyki pozycyjne / porównania -->
+  <div class="calc-card">
+    <h2>🏆 Algorytm Turniejowy — 2. minimum</h2>
+    <div class="input-row">
+      <div class="input-group">
+        <label>Rozmiar tablicy n</label>
+        <input type="number" id="c5n" value="16" min="2" max="1000000" oninput="calcTournament()">
+      </div>
+    </div>
+    <div id="c5result"></div>
+  </div>
+
+  <!-- KALKULATOR 6: Invariant helper -->
+  <div class="calc-card">
+    <h2>✅ Szablon dowodu poprawności</h2>
+    <p style="color:var(--muted); margin-bottom:16px;">Skopiuj i wypełnij szablon do zadania.</p>
+    <pre style="background:#0a0c14; border:1px solid var(--border); border-radius:8px; padding:16px; font-size:12px; line-height:2; white-space:pre-wrap;"><b>SPECYFIKACJA:</b>
+Precondition:  ___________________________________
+Postcondition: ___________________________________
+
+<b>DOWÓD ZATRZYMANIA:</b>
+Zmienna:       ___________________________________
+Jest ograniczona przez: __________________________
+Rośnie/Maleje: ___________________________________
+Wniosek: Algorytm zatrzyma się po co najwyżej ___ krokach.
+
+<b>NIEZMIENNIK PĘTLI:</b>
+Predykat I(i):  _________________________________
+
+1) Inicjalizacja: Przed 1. iteracją (i = ___):
+   I(___) = _________________________ ✓
+
+2) Utrzymanie: Zakładamy I(k) prawdziwe, tzn.:
+   _______________________________________________
+   Po wykonaniu ciała pętli (i = k+1):
+   I(k+1) = ______________________ ✓
+
+3) Zakończenie: Pętla kończy się gdy _____________
+   Warunek wyjścia: ______________________________
+   Niezmiennik + warunek wyjścia:
+   ________________________ = postcondition ✓</pre>
+  </div>
+</div>
+
+<script>
+// -------- UTILS --------
+function fmt(n) {
+  if (!isFinite(n)) return '∞';
+  if (n > 1e18) return '>10¹⁸';
+  if (n >= 1e15) return (n/1e15).toFixed(1) + ' P';
+  if (n >= 1e12) return (n/1e12).toFixed(1) + ' T';
+  if (n >= 1e9)  return (n/1e9).toFixed(1) + ' G';
+  if (n >= 1e6)  return (n/1e6).toFixed(2) + ' M';
+  if (n >= 1e3)  return (n/1e3).toFixed(1) + ' k';
+  return n.toFixed(n < 10 ? 2 : 0);
+}
+
+function fmtTime(ops, speed) {
+  const s = ops / speed;
+  if (s < 1e-6) return '<1 μs';
+  if (s < 1e-3) return (s*1e6).toFixed(1) + ' μs';
+  if (s < 1)    return (s*1e3).toFixed(2) + ' ms';
+  if (s < 60)   return s.toFixed(2) + ' s';
+  if (s < 3600) return (s/60).toFixed(1) + ' min';
+  if (s < 86400) return (s/3600).toFixed(1) + ' h';
+  if (s < 86400*365) return (s/86400).toFixed(1) + ' dni';
+  if (s < 86400*365*1e6) return (s/86400/365).toFixed(0) + ' lat';
+  return '>10⁶ lat';
+}
+
+// -------- CALC 1: Complexity --------
+function calcComplexity() {
+  const n = +document.getElementById('c1n').value;
+  if (!n || n < 1) return;
+  const log2n = Math.log2(n);
+  const classes = [
+    { name:'O(1)', val:1, cls:'c1', desc:'stała' },
+    { name:'O(log n)', val:log2n, cls:'c2', desc:`log₂(${n}) = ${log2n.toFixed(2)}` },
+    { name:'O(√n)', val:Math.sqrt(n), cls:'c3', desc:`√${n} = ${Math.sqrt(n).toFixed(2)}` },
+    { name:'O(n)', val:n, cls:'c4', desc:'liniowa' },
+    { name:'O(n log n)', val:n*log2n, cls:'c5', desc:`${fmt(n*log2n)}` },
+    { name:'O(n²)', val:n*n, cls:'c6', desc:`${fmt(n*n)}` },
+    { name:'O(n³)', val:n*n*n, cls:'c7', desc:`${fmt(n*n*n)}` },
+    { name:'O(2ⁿ)', val:Math.pow(2,n), cls:'c8', desc: n<=50 ? fmt(Math.pow(2,n)) : '>2⁵⁰ (ogromne)' },
+  ];
+  const el = document.getElementById('c1result');
+  el.innerHTML = classes.map(c => {
+    const v = isFinite(c.val) && c.val < 1e30 ? fmt(c.val) : '∞';
+    return `<div class="result-item ${c.cls}">
+      <div class="r-label">${c.name}</div>
+      <div class="r-val">${v}</div>
+      <div class="r-exact">${c.desc}</div>
+    </div>`;
+  }).join('');
+}
+
+// -------- CALC 2: Binary Search --------
+function calcBinary() {
+  const n = +document.getElementById('c2n').value;
+  const key = +document.getElementById('c2key').value;
+  const maxVal = +document.getElementById('c2max').value || n;
+  if (!n || n < 1) return;
+
+  const steps = Math.floor(Math.log2(n)) + 1;
+
+  // Simulate
+  let l = 0, r = n - 1, stepList = [], iter = 0;
+  // Map key to index (normalized)
+  const targetIdx = Math.min(Math.floor((key / maxVal) * n), n-1);
+
+  while (l <= r && iter < 50) {
+    const m = Math.floor((l+r)/2);
+    const left = l, right = r, mid = m;
+    if (m === targetIdx) {
+      stepList.push({l, r, m, result: 'ZNALEZIONO'});
+      break;
+    } else if (m > targetIdx) {
+      stepList.push({l, r, m, result: '→ lewa połowa'});
+      r = m - 1;
+    } else {
+      stepList.push({l, r, m, result: '→ prawa połowa'});
+      l = m + 1;
+    }
+    iter++;
+  }
+  if (l > r) stepList.push({l: '-', r: '-', m: '-', result: 'NIE ZNALEZIONO'});
+
+  const el = document.getElementById('c2result');
+  el.innerHTML = `
+    <div class="calc-result" style="margin-bottom:14px;">
+      <div class="result-item c2"><div class="r-label">Maks. kroków</div><div class="r-val">${steps}</div><div class="r-exact">⌊log₂(${n})⌋+1</div></div>
+      <div class="result-item c1"><div class="r-label">Wyszukiwanie liniowe</div><div class="r-val">${n}</div><div class="r-exact">worst case</div></div>
+      <div class="result-item c4"><div class="r-label">Przyspieszenie</div><div class="r-val">${(n/steps).toFixed(0)}×</div><div class="r-exact">n / log₂n</div></div>
+    </div>
+    <h3 style="margin-bottom:8px; color:var(--muted);">Symulacja dla klucza ≈ ${key} (n=${n})</h3>
+    <div class="step-list">
+      ${stepList.map((s,i) => `
+        <div class="step-item">
+          <div class="step-num">${i+1}</div>
+          <span class="step-range">l=${s.l} r=${s.r} m=${s.m}</span>
+          <span style="color:var(--muted); font-size:12px;">${s.result}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// -------- CALC 3: Sorting --------
+function calcSort() {
+  const n = +document.getElementById('c3n').value;
+  const speed = +document.getElementById('c3speed').value || 1e9;
+  if (!n || n < 1) return;
+  const log2n = Math.log2(n);
+
+  const algos = [
+    { name:'SelectionSort', best:n*n/2, avg:n*n/2, worst:n*n/2, mem:'O(1)', stable:false, note:'zawsze n(n-1)/2' },
+    { name:'InsertionSort', best:n-1, avg:n*n/4, worst:n*n/2, mem:'O(1)', stable:true, note:'best: posortowana' },
+    { name:'MergeSort', best:n*log2n, avg:n*log2n, worst:n*log2n, mem:'O(n)', stable:true, note:'zawsze n·log₂n' },
+    { name:'QuickSort', best:n*log2n, avg:1.44*n*log2n, worst:n*n/2, mem:'O(log n)', stable:false, note:'avg: 1.44·n·log n' },
+  ];
+
+  const el = document.getElementById('c3result');
+  el.innerHTML = `
+    <div style="overflow-x:auto;">
+    <table>
+      <tr><th>Algorytm</th><th>Best (ops)</th><th>Avg (ops)</th><th>Worst (ops)</th><th>Best (czas)</th><th>Avg (czas)</th><th>Worst (czas)</th><th>Mem</th><th>Stabilny</th></tr>
+      ${algos.map(a => `
+        <tr>
+          <td><b>${a.name}</b></td>
+          <td class="c-ok">${fmt(a.best)}</td>
+          <td class="c-mid">${fmt(a.avg)}</td>
+          <td class="c-bad">${fmt(a.worst)}</td>
+          <td class="c-ok">${fmtTime(a.best, speed)}</td>
+          <td class="c-mid">${fmtTime(a.avg, speed)}</td>
+          <td class="c-bad">${fmtTime(a.worst, speed)}</td>
+          <td>${a.mem}</td>
+          <td>${a.stable ? '<span class="badge badge-good">TAK</span>' : '<span class="badge badge-bad">NIE</span>'}</td>
+        </tr>
+      `).join('')}
+    </table>
+    </div>
+    <p style="font-size:11px; color:var(--muted); margin-top:8px;">Prędkość procesora: ${fmt(speed)} op/s. Operacje dominujące: porównania.</p>
+  `;
+}
+
+// -------- CALC 4: CountSort --------
+function calcCount() {
+  const n = +document.getElementById('c4n').value;
+  const m = +document.getElementById('c4m').value;
+  if (!n || !m) return;
+  const total = 2*n + 2*m;
+  const memTotal = n + m + 1;
+
+  const el = document.getElementById('c4result');
+  el.innerHTML = `
+    <div class="calc-result">
+      <div class="result-item c1"><div class="r-label">Czas — O(n+m)</div><div class="r-val">${fmt(total)}</div><div class="r-exact">2n + 2m = 2·${n} + 2·${m}</div></div>
+      <div class="result-item c2"><div class="r-label">Pamięć — O(n+m)</div><div class="r-val">${fmt(memTotal)}</div><div class="r-exact">n + m + 1 komórek</div></div>
+      <div class="result-item c3"><div class="r-label">n/m stosunek</div><div class="r-val">${(n/m).toFixed(2)}</div><div class="r-exact">${n/m >= 1 ? 'n dominuje' : 'm dominuje'}</div></div>
+      <div class="result-item c4"><div class="r-label">vs MergeSort (n log n)</div><div class="r-val">${(n*Math.log2(n)/total).toFixed(2)}×</div><div class="r-exact">${(n*Math.log2(n)/total) > 1 ? 'CountSort szybszy' : 'MergeSort szybszy'}</div></div>
+    </div>
+    ${m > 10*n ? `<div class="warning" style="margin-top:12px;">⚠️ m >> n: stół counts[] jest bardzo duży (${fmt(m+1)} komórek)! CountSort może być nieefektywny. Rozważ QuickSort lub MergeSort.</div>` : ''}
+    ${n >= m ? `<div class="info" style="margin-top:12px;">✓ n ≥ m: CountSort opłaca się!</div>` : ''}
+  `;
+}
+
+// -------- CALC 5: Tournament --------
+function calcTournament() {
+  const n = +document.getElementById('c5n').value;
+  if (!n || n < 2) return;
+  const log2n = Math.log2(n);
+  const tournamentPhase1 = n - 1;
+  const tournamentPhase2 = Math.ceil(log2n);
+  const tournamentTotal = tournamentPhase1 + tournamentPhase2;
+  const naiveDouble = 2*(n-1);
+
+  const el = document.getElementById('c5result');
+  el.innerHTML = `
+    <div class="calc-result">
+      <div class="result-item c1"><div class="r-label">Faza 1: znajdź minimum</div><div class="r-val">${tournamentPhase1}</div><div class="r-exact">n − 1 porównań</div></div>
+      <div class="result-item c2"><div class="r-label">Faza 2: znajdź 2. min</div><div class="r-val">${tournamentPhase2}</div><div class="r-exact">⌈log₂(${n})⌉ = ${tournamentPhase2}</div></div>
+      <div class="result-item c3"><div class="r-label">Łącznie</div><div class="r-val">${tournamentTotal}</div><div class="r-exact">n − 1 + ⌈log₂ n⌉</div></div>
+      <div class="result-item c4"><div class="r-label">Naiwne (2× minimum)</div><div class="r-val">${naiveDouble}</div><div class="r-exact">2(n−1) porównań</div></div>
+      <div class="result-item c5"><div class="r-label">Oszczędność</div><div class="r-val">${naiveDouble - tournamentTotal}</div><div class="r-exact">${((naiveDouble-tournamentTotal)/naiveDouble*100).toFixed(1)}% mniej</div></div>
+    </div>
+    <div class="info" style="margin-top:12px;">
+      Algorytm turniejowy: W(n) = n − 1 + ⌈log₂ n⌉ &nbsp;≈&nbsp; n + log n &nbsp;&lt;&nbsp; 2n (naiwne)
+    </div>
+  `;
+}
+
+// -------- SECTION SWITCHING --------
+function show(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (el) el.classList.add('active');
+  window.scrollTo(0,0);
+  return false;
+}
+
+// -------- INIT --------
+calcComplexity();
+calcBinary();
+calcSort();
+calcCount();
+calcTournament();
+</script>
+</body>
+</html>
